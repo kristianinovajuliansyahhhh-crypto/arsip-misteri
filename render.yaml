@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: arsip-misteri
+    runtime: docker
+    plan: starter          # FFmpeg butuh RAM/CPU; paket gratis tidak cukup
+    healthCheckPath: /api/health
+    envVars:
+      - key: APP_PASSWORD  # password untuk membuka aplikasi (wajib, supaya tidak dipakai orang lain)
+        sync: false
